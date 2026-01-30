@@ -1,0 +1,1356 @@
+/* --- FLUID TYPOGRAPHY SETUP --- */
+/* Use CSS clamp() for automatic responsive font scaling */
+
+:root {
+    /* Define font size variables for different elements */
+    --font-size-h1: clamp(28px, 5vw, 50px);
+    --font-size-h2: clamp(24px, 4vw, 40px);
+    --font-size-h3: clamp(20px, 3.5vw, 32px);
+    --font-size-title: clamp(18px, 3vw, 48px);
+    --font-size-subtitle: clamp(16px, 2.5vw, 40px);
+    --font-size-body: clamp(14px, 2vw, 16px);
+    --font-size-small: clamp(12px, 1.5vw, 14px);
+    --font-size-button: clamp(13px, 1.8vw, 16px);
+    
+    /* Line height for better readability */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.6;
+    --line-height-relaxed: 1.8;
+}
+
+/* --- Core Styling --- */
+body {
+    background-color: #402640; 
+    color: #ffffff;
+    font-family: 'Gotham'
+    ;
+    overflow-x: hidden;
+    width: 100%;
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-normal);
+}
+
+/* --- Hero Layout --- */
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #402640;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.hero-main-graphic-container {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    padding-right: 2vw;
+    transform: translateY(-50%);
+    width: 53vw;
+    max-width: 1200px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.floating-box {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(-40px 50px 80px rgba(0,0,0,0.45));
+    object-fit: contain;
+}
+
+/* --- Typography with Fluid Sizing --- */
+.hero-sub-headline {
+    font-weight: 700;
+    font-size: clamp(14px, 2.2vw, 18px);
+    line-height: var(--line-height-normal);
+    margin-bottom: 0.5rem;
+}
+
+.hero-main-title {
+    font-weight: 900;
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-tight);
+}
+
+.hero-main-title {
+    /* Your Design Specs */
+    font-family: 'Gotham', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0px;
+    
+    /* Responsive Font Size */
+    /* Mobile: ~32px | Scales with screen | Desktop Max: 50px */
+    font-size: clamp(1rem, 6vw, 50px); 
+    
+    /* Line Height / Leading */
+    /* 54px at full size is approx 1.08, so 1.1 is a safe fluid value */
+    line-height: 1.1; 
+    
+    /* Responsive Fixes */
+    white-space: normal; /* Essential: allows the title to wrap on small screens */
+    word-wrap: break-word;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%; /* Prevents the 'extra space' on the right */
+}
+
+/* Ensure the purple span doesn't force a single line */
+.text-muted-purple {
+    display: inline-block; 
+    color: #8c76ad; /* Adjust to your specific purple */
+}
+
+.text-muted-purple {
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 900;
+}
+
+/* --- CTA Gradient Section --- */
+.cta-gradient-section {
+    background: linear-gradient(90deg, #8E608E 28.16%, #402640 67.82%, #371A34 83.75%);
+    padding: clamp(40px, 10vw, 60px) 0;
+    position: relative;
+    z-index: 1;
+    line-height: normal;
+    overflow: visible;
+}
+
+.cta-title {
+    font-family: 'Gotham', sans-serif;
+    font-weight: 900;
+    /* Use your exact 40px as the max, but let it shrink to 24px on mobile */
+    font-size: clamp(24px, 7vw, 40px); 
+    
+    /* Leading/Line-height: 44px at full size is 1.1 */
+    line-height: 1.1; 
+    letter-spacing: 0px;
+    margin-bottom: 4px;
+    
+    /* Responsive Safety */
+    white-space: normal; 
+    overflow-wrap: break-word;
+}
+
+.cta-sub-text {
+    /* Design Specifications */
+    font-family: 'Gotham', sans-serif;
+    font-weight: 700;
+    font-style: normal; /* "Bold" is handled by font-weight: 700 */
+    
+    /* Responsive font-size: clamp ensures it stays between 14px and 18px */
+    font-size: clamp(14px, 4vw, 18px); 
+    
+    /* Leading/Line-height: 26px */
+    line-height: 26px; 
+    letter-spacing: 0px;
+    
+    /* Visual Styles */
+    opacity: 0.75;
+    margin-bottom: 24px;
+    
+    /* Responsive Fixes */
+    white-space: normal;      /* Allows text to wrap on mobile */
+    overflow-wrap: break-word; /* Prevents long words from pushing the container wide */
+    max-width: 100%;          /* Ensures it doesn't exceed the viewport width */
+}
+
+.cta-disclaimer-text {
+    font-weight: 500;
+    font-size: clamp(12px, 1.8vw, 16px);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- Signup Pills --- */
+.signup-pill,
+.signup-pill-form {
+    background: #ffffff;
+    border-radius: 100px;
+    padding: 6px;
+    max-width: 580px;
+    display: flex;
+    align-items: center;
+    visibility: visible;
+    opacity: 1;
+}
+
+.signup-pill .form-control,
+.signup-pill-form .form-control {
+    border: none;
+    background: transparent;
+    padding-left: 25px;
+    font-size: clamp(14px, 2vw, 16px);
+    box-shadow: none;
+    width: 100%;
+}
+
+.btn-pink,
+.btn-pink-action {
+    background-color: #d9265a;
+    color: #ffffff;
+    border-radius: 100px;
+    padding: clamp(15px, 3vw, 20px) clamp(25px, 5vw, 35px);
+    font-weight: 700;
+    font-size: var(--font-size-button);
+    border: none;
+    white-space: nowrap;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-pink:hover,
+.btn-pink-action:hover {
+    background-color: #f02d68;
+    box-shadow: 0 0 15px rgba(217, 38, 90, 0.4);
+}
+
+.btn-pink span,
+.btn-pink i {
+    margin-left: 8px;
+    font-size: 12px;
+}
+
+/* --- Badges --- */
+.badge-coming-soon,
+.status-badge-pill {
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: clamp(10px, 1.5vw, 12px);
+    text-transform: uppercase;
+}
+
+.status-badge-pill.released {
+    background-color: #d1c1d1;
+    color: #2c0f29;
+}
+
+.status-badge-pill.coming-soon {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- Status Pills --- */
+.status-pill-card {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    padding: 12px 20px;
+    transition: transform 0.2s ease, background 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+.status-pill-card:hover {
+    transform: translateY(-3px);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* --- Features Section --- */
+.features-overview {
+    padding: clamp(50px, 10vw, 80px) 0;
+    background-color: #2c0f29;
+    overflow: visible;
+}
+
+.feature-highlights p {
+    font-size: clamp(13px, 2vw, 16px);
+    letter-spacing: 0.5px;
+}
+
+.text-pink {
+    color: #d9265a;
+}
+
+.feature-badge-image {
+    position: absolute;
+    width: clamp(50px, 10vw, 80px);
+    top: -30px;
+    right: -55px;
+    transform: rotate(12deg);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+    z-index: 15;
+}
+
+/* --- Why C++ Section --- */
+.why-cpp-section {
+    background: linear-gradient(90deg, #592d59 28.16%, #402640 67.82%, #371A34 83.75%);
+    padding: clamp(60px, 12vw, 100px) 0;
+    overflow: visible;
+}
+
+.why-title {
+    font-size: var(--font-size-h2);
+    font-weight: 700;
+    line-height: var(--line-height-tight);
+}
+
+.conversion-svg {
+    max-width: 380px;
+    height: auto;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.4));
+}
+
+.description-text p {
+    font-size: clamp(13px, 2.2vw, 16px);
+    font-weight: 300;
+    line-height: var(--line-height-relaxed);
+}
+
+/* --- Why C++ Section (Image Left) --- */
+.why-cpp-section {
+    background-color: #2C0F29;
+    color: #FFFFFF;
+}
+
+.why-description-text p {
+    font-family: 'Gotham';
+    font-weight: 300;
+    font-size: clamp(13px, 2.2vw, 16px);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 24px;
+}
+
+/* --- Early Access Section --- */
+.early-access-section {
+    background-color: #2C0F29;
+    padding: clamp(60px, 12vw, 100px) 0;
+    color: #FFFFFF;
+    overflow: visible;
+}
+
+.container-fixed {
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.early-access-title {
+    font-family: 'Gotham', sans-serif;
+    font-weight: 900;
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-tight);
+    margin-bottom: 32px;
+    text-align: left;
+}
+
+.early-access-description {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    position: relative !important;
+}
+
+/* CORRECTED: Single rule for .early-access-description p with ALL fixes */
+.early-access-description p {
+    font-family: 'Gotham';
+    font-weight: 300;
+    font-size: clamp(13px, 2.2vw, 16px) !important;
+    line-height: var(--line-height-relaxed) !important;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 60px 0 !important;
+    padding: 0 !important;
+    text-align: left;
+    max-width: 1000px;
+    overflow: visible !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    display: block !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    position: static !important;
+    top: 0 !important;
+    line-clamp: unset !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    -webkit-box-flex: unset !important;
+    -webkit-box-pack: unset !important;
+}
+
+.status-pills-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 80px;
+    flex-wrap: wrap;
+    overflow: visible !important;
+    height: auto !important;
+}
+
+.pill-text {
+    margin-left: 15px;
+    text-align: left;
+}
+
+.pill-text .brand {
+    font-weight: 900;
+    font-size: clamp(12px, 1.8vw, 14px);
+    line-height: 1;
+}
+
+.pill-text .platform {
+    font-weight: 300;
+    font-size: clamp(10px, 1.5vw, 12px);
+    opacity: 0.6;
+}
+
+/* --- Beta Footer Glow --- */
+.beta-footer-glow {
+    background: linear-gradient(144deg, #1706174D, #200a21 100%);
+    backdrop-filter: blur(235px);
+    padding: clamp(50px, 10vw, 80px) 0;
+    margin-top: 40px;
+    position: relative;
+    z-index: 10;
+    overflow: visible;
+}
+
+.beta-title {
+    font-family: 'Gotham', sans-serif;
+    font-weight: 900;
+    font-size: clamp(20px, 4vw, 32px);
+    margin-bottom: 40px;
+    line-height: var(--line-height-tight);
+}
+
+.beta-title span {
+    font-weight: 300;
+}
+
+.btn-pink-action {
+    background-color: #E01A59;
+    color: #FFFFFF;
+    border-radius: 100px;
+    padding: clamp(10px, 2vw, 12px) clamp(20px, 4vw, 35px);
+    font-weight: 700;
+    font-size: var(--font-size-button);
+    border: none;
+}
+
+/* --- Navbar & Typography --- */
+.navbar-brand {
+    margin-right: 35px;
+    display: flex;
+    align-items: center;
+}
+
+.custom-nav-link {
+    font-family: 'Gotham', sans-serif;
+    font-weight: 700;
+    font-size: clamp(9px, 1.2vw, 11px);
+    color: #ffffff;
+    text-transform: uppercase;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-nav .nav-item {
+    margin-right: 25px;
+}
+
+.dropdown-toggle::after {
+    margin-left: 6px;
+    vertical-align: middle;
+    border-top: 0.3em solid;
+    border-right: 0.25em solid transparent;
+    border-left: 0.25em solid transparent;
+}
+
+/* Container Background */
+.iron-cpp-overview {
+    background-color: #2c0f29;
+    padding: clamp(60px, 12vw, 100px) 0;
+    color: #ffffff;
+    font-family: 'Gotham';
+    overflow: visible;
+}
+
+.hero-title-area {
+    margin-bottom: 60px;
+}
+
+.title-wrap {
+    display: inline-block;
+    position: relative;
+}
+
+.cpp-main-title {
+    font-size: var(--font-size-h2);
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -0.5px;
+    line-height: var(--line-height-tight);
+}
+
+.badge-overlay {
+    position: absolute;
+    width: 80px;
+    top: -30px;
+    right: -45px;
+    transform: rotate(12deg);
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.feature-hashtags {
+    margin-bottom: 80px;
+}
+
+.feature-item {
+    font-size: clamp(11px, 1.8vw, 14px);
+    padding: 0 25px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 400;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+.feature-item.no-border {
+    border-right: none;
+}
+
+.pink-hash {
+    color: #ffffff;
+    font-weight: 900;
+    margin-right: 5px;
+}
+
+.description-container {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 40px;
+}
+
+.description-box p {
+    font-size: clamp(13px, 2.2vw, 16px);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 25px;
+    font-weight: 300;
+    text-align: left;
+}
+
+.description-box strong {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+@media (min-width: 992px) {
+    .shift-left-lg {
+        margin-left: -60px;
+        transition: transform 0.3s ease;
+    }
+    @media (min-width: 992px) {
+    .hero-content {
+        padding-right: 55vw;
+    }
+}
+
+
+    .conversion-svg {
+        transform: scale(1.1);
+        transform-origin: center;
+    }
+    
+    .col-lg-7 {
+        padding-left: 40px;
+    }
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* Tablet Landscape (max-width: 1199px) */
+@media (max-width: 1199px) {
+    .hero-main-graphic-container {
+   right: 0;
+        width: 60vw;
+        padding-right: 2vw;
+    }
+    
+    .floating-box {
+        filter: drop-shadow(-30px 40px 60px rgba(0,0,0,0.4));
+    }
+
+}
+
+/* Tablet (max-width: 991px) */
+@media (max-width: 991px) {
+    .hero-main-graphic-container {
+        position: relative;
+        top: 0;
+        right: 0;
+        width: 90%;
+        max-width: 600px;
+        margin: 40px auto;
+        transform: translateY(0);
+    }
+    
+    .floating-box {
+        filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+    }
+
+    .why-cpp-section {
+        background: linear-gradient(180deg, #8E608E 0%, #402640 50%, #371A34 100%);
+        text-align: center;
+        padding: clamp(50px, 10vw, 60px) 0;
+    }
+
+    .why-title {
+        text-align: center;
+    }
+
+    .feature-badge-image {
+        width: clamp(40px, 8vw, 55px);
+        top: -20px;
+        right: -25px;
+    }
+    
+    .early-access-title,
+    .beta-title {
+        text-align: center;
+    }
+    
+    .early-access-description p,
+    .why-description-text p {
+        text-align: center;
+    }
+    
+    .status-pills-container {
+        justify-content: center;
+    }
+    
+    .signup-pill-form {
+        margin: 30px auto;
+    }
+}
+html, body {
+  overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+/* Tablet Portrait (max-width: 768px) */
+@media (max-width: 768px) {
+    body, html {
+        overflow-x: hidden;
+        width: 100%;
+    }
+    
+    .container, .container-fixed {
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    /* Fix for overflow issues */
+    .hero-main-graphic-container {
+        position: relative;
+        right: 0;
+        left: 0;
+        margin: 20px auto;
+        transform: translateY(0);
+        top: 0;
+        width: 85%;
+    }
+    
+    /* Touch-friendly sizes */
+    .btn-pink, 
+    .btn-pink-action,
+    .status-pill-card {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .form-control {
+        height: 48px;
+    }
+    
+    /* Fix Early Access section */
+    .early-access-section {
+        padding: clamp(50px, 8vw, 60px) 0;
+    }
+    
+    /* Fix Beta Footer */
+    .beta-footer-glow {
+        padding: clamp(50px, 8vw, 60px) 0;
+        min-height: 400px;
+    }
+    
+    /* Ensure form is visible */
+    .signup-pill-form {
+        margin-top: 40px;
+        visibility: visible;
+        opacity: 1;
+        display: flex;
+        background: #ffffff;
+    }
+}
+
+/* Mobile (max-width: 576px) */
+@media (max-width: 576px) {
+    /* 1. Fix the white container box */
+    form.signup-pill, 
+    form.signup-pill-form {
+        display: flex !important;
+        flex-direction: column !important; 
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 180px !important; /* Forces the box to be tall enough */
+        height: auto !important;
+        padding: 25px !important;
+        border-radius: 25px !important;
+        width: 92% !important;
+        margin: 20px auto !important;
+    }
+
+    /* 2. Fix the input field height and spacing */
+    form.signup-pill .form-control,
+    form.signup-pill-form .form-control {
+        width: 100% !important;
+        height: 50px !important; /* Explicit height for the input */
+        margin-bottom: 15px !important; 
+        margin-right: 0 !important;
+        border-radius: 50px !important;
+        text-align: center;
+        flex: none !important; /* Prevents the input from stretching to fill the whole box */
+    }
+
+    /* 3. Fix the button */
+    form.signup-pill button,
+    form.signup-pill-form button {
+        width: 100% !important;
+        height: 50px !important; /* Matches input height for symmetry */
+        margin-left: 0 !important;
+        border-radius: 50px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 4. Fix Status Pills (Java/Python) to look full */
+    .status-pills-container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px !important;
+    }
+
+    .status-pill-card {
+        width: 100% !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+    }
+
+
+    
+    /* Hashtag features adjustment */
+    .feature-item {
+        font-size: clamp(10px, 1.5vw, 12px);
+        padding: 0 10px;
+        display: inline-block;
+        border-right: none;
+        margin-bottom: 10px;
+        white-space: normal;
+    }
+    
+    /* Hero Specific Adjustments */
+    .hero-title-area {
+        margin-bottom: 30px;
+    }
+    
+    .feature-hashtags {
+        margin-bottom: 40px;
+    }
+    
+    .status-pills-container {
+        gap: 12px;
+        margin-bottom: 40px;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .status-pill-card {
+        padding: 10px 20px;
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto 8px auto;
+        justify-content: center;
+    }
+    
+    /* Hide some graphics on mobile */
+    .badge-overlay,
+    .feature-badge-image {
+        display: none;
+    }
+    
+    /* Ensure all content is visible */
+    .beta-footer-glow {
+        padding-bottom: 80px;
+    }
+    
+    .early-access-description,
+    .beta-title,
+    .signup-pill-form {
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    .hero-wrapper, 
+    .early-access-section,
+    .beta-footer-glow,
+    .iron-cpp-overview {
+        min-height: auto;
+        height: auto;
+        padding-top: clamp(25px, 5vw, 30px);
+        padding-bottom: clamp(25px, 5vw, 30px);
+        overflow: visible;
+    }
+    
+    /* Hide graphics completely on very small screens */
+    .hero-main-graphic-container {
+        display: none;
+    }
+    
+    /* Force single column layout */
+    .row {
+        display: block;
+    }
+    
+    .col, [class*="col-"] {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+        margin-bottom: 20px;
+    }
+    
+    /* Reduce padding further */
+    .cta-gradient-section,
+    .features-overview,
+    .why-cpp-section {
+        padding: clamp(25px, 5vw, 30px) 0;
+    }
+    
+    /* Ensure Beta Footer has enough space */
+    .beta-footer-glow {
+        padding-bottom: 100px;
+        min-height: 350px;
+    }
+}
+
+/* Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+    /* All font sizes already handled by clamp() above */
+    
+    .feature-item {
+        padding: 5px;
+    }
+    
+    /* Ensure form is always visible */
+    .signup-pill-form {
+        margin-top: 20px;
+        padding: 50px;
+    }
+}
+
+/* ============================================ */
+/* CRITICAL FIXES FOR CONTENT VISIBILITY */
+/* ============================================ */
+
+.early-access-section *,
+.beta-footer-glow * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Ensure signup form is always visible */
+.signup-pill-form {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: flex !important;
+}
+
+/* Fix any potential hiding */
+[style*="display:none"],
+[style*="visibility:hidden"],
+[style*="opacity:0"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Allow overflow ONLY where visuals need it */
+.hero-wrapper,
+.hero-main-graphic-container,
+.feature-badge-image {
+    overflow: visible;
+}
+
+
+/* --- 1. FIGMA GRID ALIGNMENT --- */
+:root {
+    /* Based on your Figma: 1600px total width, 215px left margin */
+    --figma-left-margin: 215px;
+    --figma-content-width: 1170px; /* 1385px (right guide) - 215px (left guide) */
+}
+
+.hero-wrapper {
+    position: relative;
+    background-color: #2C0F29; /* The exact dark purple background in Figma */
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Aligning the text to the 215px line */
+.figma-container {
+    width: 100%;
+    padding-left: var(--figma-left-margin);
+    padding-top: 120px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- 2. THE GRAPHIC (Right Side) --- */
+.hero-main-graphic-container {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 50%;
+    height: 80%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.floating-box {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+}
+
+/* --- 3. THE STRIPE (Pinkish-Purple Bar) --- */
+.cta-full-width-stripe {
+    background: linear-gradient(90deg, #7A517A 0%, #2C0F29 100%);
+    width: 100vw;
+    margin-left: calc(-1 * var(--figma-left-margin)); /* Pull back to edge of screen */
+    padding-left: var(--figma-left-margin); /* Re-align internal content to 215px */
+    padding-top: 40px;
+    padding-bottom: 40px;
+    margin-top: 50px;
+}
+
+/* --- 4. SIGNUP PILL (The Form) --- */
+.signup-pill-wrapper {
+    background: #ffffff;
+    border-radius: 100px;
+    display: flex;
+    padding: 5px;
+    max-width: 500px; /* Adjust based on Figma width */
+}
+
+.signup-pill-wrapper .form-control {
+    border: none;
+    background: transparent;
+    padding-left: 25px;
+    box-shadow: none;
+}
+
+.btn-pink-submit {
+    background-color: #D9265A;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 30px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-pink-submit:hover {
+    background-color: #b51f4b;
+}
+
+/* --- 5. BADGE STYLING --- */
+.badge-hashtag {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* --- 6. MOBILE RESPONSIVENESS --- */
+@media (max-width: 1200px) {
+    .figma-container {
+        padding-left: 5%;
+    }
+    .cta-full-width-stripe {
+        margin-left: -5%;
+        padding-left: 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .signup-pill-wrapper {
+        flex-direction: column;
+        background: transparent;
+        padding: 0;
+    }
+    .signup-pill-wrapper .form-control {
+        background: white;
+        border-radius: 50px;
+        margin-bottom: 10px;
+        height: 50px;
+    }
+}
+:root {
+    --figma-left: 215px;      /* Your red guide 1 */
+    --figma-right: 1385px;    /* Your red guide 2 */
+    --bg-dark-purple: #2C0F29; /* Background color from Figma */
+}
+
+.hero-wrapper {
+    position: relative;
+    background-color: var(--bg-dark-purple);
+    min-height: 100vh;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* 1. LOCK CONTENT TO THE 215px GUIDE */
+.figma-grid-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding-left: var(--figma-left);
+    position: relative;
+    z-index: 10;
+}
+
+.hero-text-block {
+    padding-top: 100px;
+}
+
+/* 2. POSITION IMAGE ON THE RIGHT GUIDE */
+/* Update these specific values in your 2. POSITION IMAGE section */
+/* .hero-graphic-fixed {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35%; 
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; 
+} */
+
+/* .hero-graphic-fixed img {
+    width: 100%;
+    max-width: 600px; 
+    object-fit: contain;
+} */
+
+/* 3. THE FULL WIDTH GRADIENT STRIPE */
+.cta-stripe-full {
+    background: linear-gradient(90deg, rgba(142, 96, 142, 0.4) 0%, rgba(44, 15, 41, 0) 100%);
+    width: 100vw; /* Spans entire screen */
+    margin-left: calc(-1 * var(--figma-left)); /* Pulls it back to screen edge */
+    padding-left: var(--figma-left); /* Re-aligns text to the 215px guide */
+    padding-top: 40px;
+    padding-bottom: 40px;
+    margin-top: 60px;
+}
+
+/* 4. THE SIGNUP PILL */
+.signup-pill-fixed {
+    background: #FFFFFF;
+    border-radius: 100px;
+    display: flex;
+    width: 100%;
+    max-width: 500px; /* Exact size from Figma 'Hug' properties */
+    padding: 6px;
+}
+
+.signup-pill-fixed .form-control {
+    border: none;
+    background: transparent;
+    padding-left: 20px;
+    box-shadow: none;
+}
+
+.btn-pink-pill {
+    background-color: #D9265A;
+    color: white;
+    border-radius: 100px;
+    border: none;
+    padding: 10px 30px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Mobile Adjustments for iPhone 14 Pro Max */
+@media (max-width: 991px) {
+    .figma-grid-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .cta-stripe-full {
+        margin-left: -20px;
+        padding-left: 20px;
+    }
+    .hero-graphic-fixed {
+        position: relative;
+        width: 100%;
+        height: auto;
+        margin-top: 20px;
+    }
+}
+/* 1. Ensure the wrapper starts from the very top of the viewport */
+.hero-wrapper {
+    position: relative;
+    background-color: var(--bg-dark-purple);
+    min-height: 100vh;
+    overflow: hidden;
+    width: 100%;
+    /* Add this to pull it behind the transparent nav */
+    margin-top: -80px; /* Adjust this value to match your Navbar height */
+    padding-top: 80px;  /* Keeps the text content from being hidden by the nav */
+}
+
+/* 2. Elevate the graphic layering */
+/* .hero-graphic-fixed {
+    position: absolute;
+    top: 0;
+    right: 0; 
+    width: 50%; 
+    height: 100%;
+    z-index: 1; 
+    display: flex;
+    align-items: center;
+    pointer-events: none; 
+} */
+
+/* 3. Ensure your Navbar is transparent and on top */
+nav {
+    position: relative;
+    z-index: 1000; /* Higher than the hero graphic */
+    background: transparent !important;
+}
+
+/* 1. TEXT CONTAINER: Needs high z-index to stay above the ribbons */
+.figma-grid-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding-left: var(--figma-left); /* 215px from your guide */
+    position: relative;
+    z-index: 20; /* Higher than the graphic */
+}
+
+/* 2. GRAPHIC CONTAINER: Set width to keep it on the right side */
+.hero-graphic-fixed {
+    position: absolute;
+    top: 0;
+    right: 0; 
+    width: 53%; 
+    height: 100%;
+    z-index: 10; 
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* 3. THE IMAGE: Adjust max-width to match the 'small but right' size */
+.hero-graphic-fixed img {
+    width: 100%;
+    max-width: 950px; 
+    height: auto;
+    object-fit: contain;
+    object-position: right center; 
+    /* Pull slightly right if the ribbon still touches the text */
+    margin-right: -5%; 
+}
+
+/* 4. CONTENT WRAPPER: Ensure the purple background starts at the top */
+.hero-wrapper {
+    position: relative;
+    background-color: var(--bg-dark-purple);
+    min-height: 100vh;
+    margin-top: -80px; /* Offset for your nav height */
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+.cta-footer-info {
+    display: flex;       /* Aligns items in a row */
+    align-items: center; /* Centers items vertically */
+    gap: 15px;           /* Adds space between the badge and the text */
+    margin-top: 24px;
+}
+
+.badge-tag {
+    white-space: nowrap; /* Prevents the badge text from wrapping */
+    /* Add your existing badge styling here (background, padding, etc.) */
+}
+
+.disclaimer {
+    margin: 0;           /* Removes default paragraph margins that cause spacing issues */
+    white-space: nowrap; /* Forces the long sentence to stay on one line */
+}
+
+.cta-footer-info {
+    display: flex;       /* Aligns items in a row */
+    align-items: center; /* Vertical centering */
+    gap: 12px;           /* Space between badge and text */
+    flex-wrap: nowrap;   /* Prevents wrapping on small screens */
+    margin-top: 1.5rem;
+}
+
+.badge-tag {
+    white-space: nowrap; /* Keeps the hashtag text together */
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.disclaimer {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    /* Allow it to shrink slightly on very small phones */
+    flex-shrink: 1; 
+}/* Mobile Adjustments for iPhone 12/14 Pro */
+@media (max-width: 991px) {
+    .figma-grid-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .hero-main-title {
+        /* Use a fluid font size so it doesn't overflow */
+        font-size: clamp(2rem, 8vw, 2.5rem); 
+        white-space: normal; /* Allow wrapping on mobile only */
+    }
+
+    .hero-text-block {
+        padding-top: 60px;
+        max-width: 100%; /* Take full width on mobile */
+    }
+
+    .hero-graphic-fixed {
+        position: relative; 
+        width: 100%;
+        height: auto;
+        margin-top: 30px;
+        right: 0;
+        justify-content: center;
+    }
+
+    .hero-graphic-fixed img {
+        max-width: 100%;
+        transform: scale(1); /* Reset scale for mobile */
+    }
+
+    .cta-footer-info {
+        flex-direction: column; /* Stack them on VERY small screens if needed */
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+.iron-cpp-overview {
+    background-color: #2C0F29; /* Matches your dark purple background */
+    padding: 80px 0;
+    color: #ffffff;
+}
+
+/* --- Title & Badge Area --- */
+.hero-title-area {
+    margin-bottom: 50px;
+}
+
+.title-wrap {
+    display: inline-block;
+    position: relative; /* Allows badge to be positioned relative to text */
+}
+
+.cpp-main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.badge-overlay {
+    position: absolute;
+    top: -20px;     /* Adjust to float above text */
+    right: -40px;   /* Adjust to float to the right */
+    width: 80px;    /* Match your badge image size */
+    transform: rotate(10deg); /* Slight tilt like the design */
+}
+
+/* --- Hashtag Feature Row --- */
+.feature-hashtags {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap; /* Allows wrapping on mobile */
+}
+
+.feature-item {
+    padding: 0 25px;
+    border-right: 1px solid rgba(255, 255, 255, 0.3); /* The divider line */
+    font-size: 1.1rem;
+    color: #f0f0f0;
+}
+
+.feature-item:last-child, 
+.feature-item.no-border {
+    border-right: none; /* Removes line from the last item */
+}
+
+.pink-hash {
+    color: #ffffff; /* The signature pink color */
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* --- Description Box --- */
+.description-container {
+    margin-top: 30px;
+}
+
+.description-box p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85); /* Slightly muted for readability */
+    margin-bottom: 20px;
+    text-align: left; /* Align text left even if container is centered */
+}
+
+/* --- Responsive Fix --- */
+@media (max-width: 991px) {
+    .feature-item {
+        border-right: none;
+        width: 100%;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+}
+
+
