@@ -1,0 +1,45 @@
+{
+  "name": "ironpdf-test",
+  "version": "1.0.0",
+  "description": "CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure. More information can be found at the [official site](https://codeigniter.com).",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "esbuild": "^0.27.2",
+    "fdir": "^6.5.0",
+    "nanoid": "^3.3.11",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.3",
+    "rollup": "^4.57.1",
+    "source-map-js": "^1.2.1",
+    "tinyglobby": "^0.2.15"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.24",
+    "cssnano": "^7.1.2",
+    "postcss": "^8.5.6",
+    "sharp": "^0.34.5",
+    "terser": "^5.46.0",
+    "vite": "^7.3.1"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "vite build",
+    "watch": "vite build --watch"
+
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thaeshwesin29/ironpdf-test.git"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/thaeshwesin29/ironpdf-test/issues"
+  },
+  "homepage": "https://github.com/thaeshwesin29/ironpdf-test#readme"
+}

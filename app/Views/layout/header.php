@@ -2,16 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>IronPDF for C++ – Beta Program</title>
-
+  <title>IronPDF for C++ – Beta Program</title>-
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Join the IronPDF for C++ beta software program">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/assets/css/style.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/assets/dist/css/style.min.css" rel="stylesheet">
 </head>
 <body>
-
 <header class="header-main">
   <nav class="navbar navbar-expand-lg naavbar-dark bg-transparent pt-3">
     <div class="container-fluid px-4"> <div class="d-flex align-items-center">

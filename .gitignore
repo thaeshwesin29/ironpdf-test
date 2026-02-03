@@ -124,3 +124,12 @@ _modules/*
 
 /results/
 /phpunit*.xml
+#-------------------------
+# Vite / Node.js
+#-------------------------
+
+/node_modules
+/public/build
+/public/hot
+npm-debug.log*
+yarn-error.log*

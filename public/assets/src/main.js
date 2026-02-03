@@ -1,0 +1,2 @@
+// main.js
+import '../css/style.css'; 

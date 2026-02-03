@@ -1,14 +1,33 @@
 <main class="hero-wrapper">
-    <div class="hero-graphic-fixed d-none d-lg-block">
-        <img src="/assets/images/IMAGE.png" alt="IronPDF C++ Graphic">
+
+    <div class="hero-graphic-fixed">
+        <picture>
+            <!-- WebP -->
+            <source
+                srcset="/assets/images/IMAGE.webp"
+                type="image/webp">
+
+            <!-- PNG fallback -->
+            <img
+                src="/assets/images/IMAGE.png"
+                alt="IronPDF C++ Graphic"
+                loading="lazy"
+                decoding="async">
+        </picture>
     </div>
 
     <div class="figma-grid-container">
+`
         <div class="hero-text-block">
             <div class="hero-logo-container mb-4">
-                <img src="/assets/images/LOGO-3.svg" alt="IronPDF for C++" class="hero-logo-main">
+                <img
+                    src="/assets/images/LOGO-3.svg"
+                    alt="IronPDF for C++"
+                    class="hero-logo-main">
             </div>
+
             <p class="hero-sub-headline">Building on the success of IronPDF for .NET</p>
+
             <h1 class="hero-main-title">
                 Beta Software Program <br>
                 <span class="text-muted-purple">IronPDF for C++</span>
@@ -21,7 +40,6 @@
             <div class="cta-inner-align">
                 <h3 class="cta-title">Be one of the first</h3>
                 <p class="cta-sub-text">Sign up NOW to get early access!</p>
-
                 <form class="signup-pill-fixed">
                     <input type="email" class="form-control" placeholder="Enter email adress" required>
                     <button type="submit" class="btn-pink-pill">
@@ -37,9 +55,9 @@
                 </div>
             </div>
         </div>
+
     </div>
 </main>
-
 <section class="iron-cpp-overview">
     <div class="container text-center">
 
@@ -138,15 +156,15 @@
         </div>
     </div>
 
-    <div class="beta-footer-glow mt-5">
-        <div class="container text-center">
-            <h2 class="beta-title">Sign up to our <span>Beta Program</span></h2>
-            <form class="signup-pill-form mx-auto mt-4">
-                <input type="email" class="form-control" placeholder="Enter email adress" required>
-                <button type="submit" class="btn-pink-action">
-                    Sign up now <span class="ms-2">▶</span>
-                </button>
-            </form>
-        </div>
+   <div class="beta-footer-glow"> <!-- Remove mt-5 -->
+    <div class="container text-center">
+        <h2 class="beta-title">Sign up to our <span>Beta Program</span></h2>
+        <form class="signup-pill-form mx-auto"> <!-- Remove mt-4 -->
+            <input type="email" class="form-control" placeholder="Enter email address" required>
+            <button type="submit" class="btn-pink-action">
+                Sign up now <span class="ms-2">▶</span>
+            </button>
+        </form>
     </div>
+</div>
 </section>
